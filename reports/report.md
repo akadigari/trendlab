@@ -1,6 +1,6 @@
-# TrendLab — pre-registered test of diversified ETF trend following
+# TrendLab: pre-registered test of diversified ETF trend following
 
-_Generated 2026-07-09 14:23. All numbers NET of 5bps one-way costs. No parameter was tuned on this data: the spec is fixed ex ante from Moskowitz-Ooi-Pedersen (JFE 2012), Faber (JWM 2007), Jegadeesh-Titman (JF 1993) and Antonacci (2014) — citations inline in config.py. Everything after 2013 is out-of-sample by construction; a chronological holdout is tested on top of that._
+_Generated 2026-07-16 23:13. All numbers NET of 5bps one-way costs. No parameter was tuned on this data: the spec is fixed ex ante from Moskowitz-Ooi-Pedersen (JFE 2012), Faber (JWM 2007), Jegadeesh-Titman (JF 1993) and Antonacci (2014), citations inline in config.py. Everything after 2013 is out-of-sample by construction; a chronological holdout is tested on top of that._
 
 ## Strategy
 
@@ -25,22 +25,22 @@ Each month-end, for 10 asset-class ETFs: hold the sleeve if its trailing 12-mont
 
 ## Headline results (net of costs)
 
-**Strategy — full period** (22.9y) — CAGR **+5.5%** | excess over T-bills +3.7%/yr | vol +5.4% | Sharpe **0.70** | maxDD **-16.2%** | Calmar 0.34 | +months 69% | avg exposure 0.67 | cost drag +0.11%/yr
+**Strategy: full period** (22.9y) | CAGR **+5.5%** | excess over T-bills +3.7%/yr | vol +5.4% | Sharpe **0.70** | maxDD **-16.2%** | Calmar 0.34 | +months 69% | avg exposure 0.67 | cost drag +0.11%/yr
 
-**Strategy — holdout OOS (2018-06-28+)** (8.0y) — CAGR **+4.7%** | excess over T-bills +1.8%/yr | vol +5.7% | Sharpe **0.35** | maxDD **-16.2%** | Calmar 0.29 | +months 66% | avg exposure 0.59 | cost drag +0.11%/yr
+**Strategy: holdout OOS (2018-06-28+)** (8.0y) | CAGR **+4.7%** | excess over T-bills +1.8%/yr | vol +5.7% | Sharpe **0.35** | maxDD **-16.2%** | Calmar 0.29 | +months 66% | avg exposure 0.59 | cost drag +0.11%/yr
 
-**Strategy — post-publication (2013+)** (13.5y) — CAGR **+3.8%** | excess over T-bills +1.9%/yr | vol +5.1% | Sharpe **0.39** | maxDD **-16.2%** | Calmar 0.23 | +months 66% | avg exposure 0.63 | cost drag +0.11%/yr
+**Strategy: post-publication (2013+)** (13.5y) | CAGR **+3.8%** | excess over T-bills +1.9%/yr | vol +5.1% | Sharpe **0.39** | maxDD **-16.2%** | Calmar 0.23 | +months 66% | avg exposure 0.63 | cost drag +0.11%/yr
 
 
 Benchmarks over the same period:
 
-**SPY buy-and-hold** (22.9y) — CAGR **+11.2%** | excess over T-bills +9.3%/yr | vol +18.6% | Sharpe **0.57** | maxDD **-55.2%** | Calmar 0.20 | +months 67% | avg exposure 1 | cost drag +0.00%/yr
+**SPY buy-and-hold** (22.9y) | CAGR **+11.2%** | excess over T-bills +9.3%/yr | vol +18.6% | Sharpe **0.57** | maxDD **-55.2%** | Calmar 0.20 | +months 67% | avg exposure 1 | cost drag +0.00%/yr
 
-**60/40 SPY/IEF** (22.9y) — CAGR **+8.6%** | excess over T-bills +6.7%/yr | vol +10.7% | Sharpe **0.66** | maxDD **-31.4%** | Calmar 0.28 | +months 69% | avg exposure 1 | cost drag +0.00%/yr
+**60/40 SPY/IEF** (22.9y) | CAGR **+8.6%** | excess over T-bills +6.7%/yr | vol +10.7% | Sharpe **0.66** | maxDD **-31.4%** | Calmar 0.28 | +months 69% | avg exposure 1 | cost drag +0.00%/yr
 
-**static always-in** (22.9y) — CAGR **+6.5%** | excess over T-bills +4.6%/yr | vol +7.6% | Sharpe **0.63** | maxDD **-22.7%** | Calmar 0.28 | +months 65% | avg exposure 0.99 | cost drag +0.05%/yr
+**static always-in** (22.9y) | CAGR **+6.5%** | excess over T-bills +4.6%/yr | vol +7.6% | Sharpe **0.63** | maxDD **-22.7%** | Calmar 0.28 | +months 65% | avg exposure 0.99 | cost drag +0.05%/yr
 
-**static exposure-matched** (22.9y) — CAGR **+5.0%** | excess over T-bills +3.1%/yr | vol +5.1% | Sharpe **0.63** | maxDD **-15.7%** | Calmar 0.32 | +months 68% | avg exposure 0.67 | cost drag +0.03%/yr
+**static exposure-matched** (22.9y) | CAGR **+5.0%** | excess over T-bills +3.1%/yr | vol +5.1% | Sharpe **0.63** | maxDD **-15.7%** | Calmar 0.32 | +months 68% | avg exposure 0.67 | cost drag +0.03%/yr
 
 
 ## Crisis windows (the reason this premium exists)
@@ -55,19 +55,19 @@ Benchmarks over the same period:
 
 ## Gate scoreboard
 
-- **PASS** — G1 positive out-of-sample: holdout (2018-06-28+): excess +1.8%/yr, Sharpe 0.35; post-publication (2013+): excess +1.9%/yr, Sharpe 0.39
-- **FAIL** — G2 timing beats null & static: vs 1000 circular-shift nulls — post-publication (gated): p=0.443 (strategy +1.9%/yr vs null +1.8%/yr); full-sample p=0.096, holdout p=0.532; Sharpe 0.70 vs exposure-matched static 0.63
-- **PASS** — G3 robust to parameter tweaks: 100% of 15 variants positive full-sample (100% OOS); no parameter was tuned, so this measures sensitivity only
-- **PASS** — G4 breadth across sleeves & years: timing value positive on 6/10 sleeves; 19/24 calendar years with positive excess
-- **PASS** — G5 real sample size: 98 OOS months (floor 60); 22.9y total across 10 sleeves
-- **PASS** — G6 Monte Carlo CI: daily-block bootstrap, 95% CI on annualized excess [+1.7%, +5.4%]; P(excess≤0)=0.000; Sharpe CI [0.33, 1.06]; maxDD median -16.2%, bad-tail -19.1%; post-2013 CI [-0.1%, +3.9%]
+- **PASS**: G1 positive out-of-sample: holdout (2018-06-28+): excess +1.8%/yr, Sharpe 0.35; post-publication (2013+): excess +1.9%/yr, Sharpe 0.39
+- **FAIL**: G2 timing beats null & static: vs 1000 circular-shift nulls, post-publication (gated): p=0.443 (strategy +1.9%/yr vs null +1.8%/yr); full-sample p=0.096, holdout p=0.532; Sharpe 0.70 vs exposure-matched static 0.63
+- **PASS**: G3 robust to parameter tweaks: 100% of 15 variants positive full-sample (100% OOS); no parameter was tuned, so this measures sensitivity only
+- **PASS**: G4 breadth across sleeves & years: timing value positive on 6/10 sleeves; 19/24 calendar years with positive excess
+- **PASS**: G5 real sample size: 98 OOS months (floor 60); 22.9y total across 10 sleeves
+- **PASS**: G6 Monte Carlo CI: daily-block bootstrap, 95% CI on annualized excess [+1.7%, +5.4%]; P(excess≤0)=0.000; Sharpe CI [0.33, 1.06]; maxDD median -16.2%, bad-tail -19.1%; post-2013 CI [-0.1%, +3.9%]
 
-## Gate 2 — timing null detail
+## Gate 2: timing null detail
 
 Circular-shift null preserves each sleeve's exposure fraction, switch frequency, sizing and costs, destroying only WHEN the sleeve is held. Strategy +3.7%/yr vs null mean +3.0%/yr (95th pct +3.9%); p_full=0.096, p_oos=0.532.
 
 
-## Gate 3 — robustness (sensitivity, not selection)
+## Gate 3: robustness (sensitivity, not selection)
 
 | variant | sharpe | ann_excess | max_dd | oos_ann_excess | oos_sharpe |
 |---|---|---|---|---|---|
@@ -89,7 +89,7 @@ Circular-shift null preserves each sleeve's exposure fraction, switch frequency,
 | costs x5 | 0.621 | 0.032 | -0.162 | 0.014 | 0.272 |
 
 
-## Gate 4 — per-sleeve timing value
+## Gate 4: per-sleeve timing value
 
 | sleeve | months_live | exposure | trend_ann_excess | static_ann_excess | timing_value | trend_max_dd | static_max_dd |
 |---|---|---|---|---|---|---|---|
@@ -135,20 +135,20 @@ Per-year:
 | 2026 | 0.046 | 0.026 | -0.030 | 0.894 |
 
 
-## Interpretation — what the gates actually say
+## Interpretation: what the gates actually say
 
 - **The diversified portfolio premium is real.** Net excess return +3.7%/yr with a bootstrap CI that excludes zero (G6), positive out-of-sample and post-publication (G1), positive in 100% of parameter perturbations including 5x costs (G3). Nobody needed a secret signal for this part: it is multi-asset diversification plus inverse-vol sizing, harvesting ordinary risk premia.
 
-- **The trend-timing overlay is the marginal part.** Against 1000 random-timing clones (same exposure, same sizing, same costs): post-publication p=0.443 — the gated, uncontaminated test — with full-sample p=0.096 and holdout p=0.532. Sharpe edge over the exposure-matched static portfolio: 0.70 vs 0.63. This is precisely the published critique of time-series momentum (Huang, Li, Wang & Zhou, JFE 2020) reproducing in our own data.
+- **The trend-timing overlay is the marginal part.** Against 1000 random-timing clones (same exposure, same sizing, same costs): post-publication p=0.443 (the gated, uncontaminated test) with full-sample p=0.096 and holdout p=0.532. Sharpe edge over the exposure-matched static portfolio: 0.70 vs 0.63. This is precisely the published critique of time-series momentum (Huang, Li, Wang & Zhou, JFE 2020) reproducing in our own data.
 
 - **Where the timing DOES earn its keep is the tails**: through the GFC the strategy returned +6.9% while SPY lost -46.0%; 2022 was -3.2% vs -16.4% for 60/40. The price is lagging every V-shaped recovery (see 2020). Trend is honestly described as a drawdown hedge with roughly break-even expected cost, not a return enhancer.
 
-- **Verdict rule applied mechanically, and hardened after review**: an adversarial code review moved G2's gated statistic from the full-sample p-value to the post-publication one (the pre-2013 window is the literature's own discovery sample) — a strictly tougher test. Gates are never relaxed after seeing data; tightening them is fair game.
+- **Verdict rule applied mechanically, and hardened after review**: an adversarial code review moved G2's gated statistic from the full-sample p-value to the post-publication one (the pre-2013 window is the literature's own discovery sample), a strictly tougher test. Gates are never relaxed after seeing data; tightening them is fair game.
 
 
 ## Verdict
 
-**VERDICT: 5/6 gates — does NOT clear the pre-registered six-gate bar.** Failed: G2 timing beats null & static. The gates that passed establish a real, robust, modest premium; the gate that failed marks the specific claim this sample cannot prove at 95% confidence. See the interpretation section — and report the numbers as they are, because moving the bar after seeing the data is how fake edges get published.
+**VERDICT: 5/6 gates, does NOT clear the pre-registered six-gate bar.** Failed: G2 timing beats null & static. The gates that passed establish a real, robust, modest premium; the gate that failed marks the specific claim this sample cannot prove at 95% confidence. See the interpretation section, and report the numbers as they are, because moving the bar after seeing the data is how fake edges get published.
 
 
 ## Honest limitations

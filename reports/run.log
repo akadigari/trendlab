@@ -1,4 +1,4 @@
-[14:23:00] Loading data (Yahoo adjusted daily + FRED T-bills)...
+[23:13:22] Loading data (Yahoo adjusted daily + FRED T-bills)...
                     asset_class        from  days
 ticker                                           
 SPY                 US equities  1993-01-29  8416
@@ -11,22 +11,22 @@ HYG           High-yield credit  2007-04-11  4841
 GLD                        Gold  2004-11-18  5441
 DBC           Broad commodities  2006-02-06  5136
 VNQ                    US REITs  2004-09-29  5477
-[14:23:09] Running pre-registered strategy (no tuning stage — parameters are fixed from MOP 2012 / Faber 2007 / Antonacci 2014)...
-[14:23:09] History 2003-08-01 -> 2026-07-08; holdout from 2018-06-28; post-publication from 2013-01-01
-**STRATEGY (full, net)** (22.9y) — CAGR **+5.5%** | excess over T-bills +3.7%/yr | vol +5.4% | Sharpe **0.70** | maxDD **-16.2%** | Calmar 0.34 | +months 69% | avg exposure 0.67 | cost drag +0.11%/yr
+[23:13:27] Running pre-registered strategy (no tuning stage, parameters are fixed from MOP 2012 / Faber 2007 / Antonacci 2014)...
+[23:13:27] History 2003-08-01 -> 2026-07-08; holdout from 2018-06-28; post-publication from 2013-01-01
+**STRATEGY (full, net)** (22.9y) | CAGR **+5.5%** | excess over T-bills +3.7%/yr | vol +5.4% | Sharpe **0.70** | maxDD **-16.2%** | Calmar 0.34 | +months 69% | avg exposure 0.67 | cost drag +0.11%/yr
 
-**STRATEGY (holdout OOS)** (8.0y) — CAGR **+4.7%** | excess over T-bills +1.8%/yr | vol +5.7% | Sharpe **0.35** | maxDD **-16.2%** | Calmar 0.29 | +months 66% | avg exposure 0.59 | cost drag +0.11%/yr
+**STRATEGY (holdout OOS)** (8.0y) | CAGR **+4.7%** | excess over T-bills +1.8%/yr | vol +5.7% | Sharpe **0.35** | maxDD **-16.2%** | Calmar 0.29 | +months 66% | avg exposure 0.59 | cost drag +0.11%/yr
 
-**BENCH SPY buy-and-hold** (22.9y) — CAGR **+11.2%** | excess over T-bills +9.3%/yr | vol +18.6% | Sharpe **0.57** | maxDD **-55.2%** | Calmar 0.20 | +months 67% | avg exposure 1 | cost drag +0.00%/yr
+**BENCH SPY buy-and-hold** (22.9y) | CAGR **+11.2%** | excess over T-bills +9.3%/yr | vol +18.6% | Sharpe **0.57** | maxDD **-55.2%** | Calmar 0.20 | +months 67% | avg exposure 1 | cost drag +0.00%/yr
 
-**BENCH 60/40 SPY/IEF** (22.9y) — CAGR **+8.6%** | excess over T-bills +6.7%/yr | vol +10.7% | Sharpe **0.66** | maxDD **-31.4%** | Calmar 0.28 | +months 69% | avg exposure 1 | cost drag +0.00%/yr
+**BENCH 60/40 SPY/IEF** (22.9y) | CAGR **+8.6%** | excess over T-bills +6.7%/yr | vol +10.7% | Sharpe **0.66** | maxDD **-31.4%** | Calmar 0.28 | +months 69% | avg exposure 1 | cost drag +0.00%/yr
 
-**BENCH static always-in** (22.9y) — CAGR **+6.5%** | excess over T-bills +4.6%/yr | vol +7.6% | Sharpe **0.63** | maxDD **-22.7%** | Calmar 0.28 | +months 65% | avg exposure 0.99 | cost drag +0.05%/yr
+**BENCH static always-in** (22.9y) | CAGR **+6.5%** | excess over T-bills +4.6%/yr | vol +7.6% | Sharpe **0.63** | maxDD **-22.7%** | Calmar 0.28 | +months 65% | avg exposure 0.99 | cost drag +0.05%/yr
 
-**BENCH static exposure-matched** (22.9y) — CAGR **+5.0%** | excess over T-bills +3.1%/yr | vol +5.1% | Sharpe **0.63** | maxDD **-15.7%** | Calmar 0.32 | +months 68% | avg exposure 0.67 | cost drag +0.03%/yr
+**BENCH static exposure-matched** (22.9y) | CAGR **+5.0%** | excess over T-bills +3.1%/yr | vol +5.1% | Sharpe **0.63** | maxDD **-15.7%** | Calmar 0.32 | +months 68% | avg exposure 0.67 | cost drag +0.03%/yr
 
-[14:23:09] Gate 2: timing null (1000 circular-shift runs)...
-[14:23:11] Gate 3: robustness variants...
+[23:13:28] Gate 2: timing null (1000 circular-shift runs)...
+[23:13:29] Gate 3: robustness variants...
                          sharpe  ann_excess    max_dd  oos_ann_excess  oos_sharpe
 variant                                                                          
 PRE-REGISTERED (base)  0.699898    0.036847 -0.161667        0.018495    0.347888
@@ -45,16 +45,16 @@ rebalance +10d         0.632636    0.033643 -0.171497        0.018028    0.33048
 rebalance +15d         0.629120    0.033166 -0.166806        0.013867    0.264809
 costs x3               0.660438    0.034658 -0.161863        0.016295    0.310155
 costs x5               0.620869    0.032473 -0.162059        0.014100    0.272402
-[14:23:12] Gate 4: per-sleeve timing value...
-[14:23:12] Gate 6: Monte Carlo block bootstrap (daily blocks)...
-[14:23:13] Report written to /Users/kadigari/Documents/ARKPrograms/trendlab/reports/report.md
+[23:13:31] Gate 4: per-sleeve timing value...
+[23:13:31] Gate 6: Monte Carlo block bootstrap (daily blocks)...
+[23:13:32] Report written to /Users/kadigari/Documents/ARKPrograms/trendlab/reports/report.md
 
 ========================================================================
   PASS  G1 positive out-of-sample: holdout (2018-06-28+): excess +1.8%/yr, Sharpe 0.35; post-publication (2013+): excess +1.9%/yr, Sharpe 0.39
-  FAIL  G2 timing beats null & static: vs 1000 circular-shift nulls — post-publication (gated): p=0.443 (strategy +1.9%/yr vs null +1.8%/yr); full-sample p=0.096, holdout p=0.532; Sharpe 0.70 vs exposure-matched static 0.63
+  FAIL  G2 timing beats null & static: vs 1000 circular-shift nulls, post-publication (gated): p=0.443 (strategy +1.9%/yr vs null +1.8%/yr); full-sample p=0.096, holdout p=0.532; Sharpe 0.70 vs exposure-matched static 0.63
   PASS  G3 robust to parameter tweaks: 100% of 15 variants positive full-sample (100% OOS); no parameter was tuned, so this measures sensitivity only
   PASS  G4 breadth across sleeves & years: timing value positive on 6/10 sleeves; 19/24 calendar years with positive excess
   PASS  G5 real sample size: 98 OOS months (floor 60); 22.9y total across 10 sleeves
   PASS  G6 Monte Carlo CI: daily-block bootstrap, 95% CI on annualized excess [+1.7%, +5.4%]; P(excess≤0)=0.000; Sharpe CI [0.33, 1.06]; maxDD median -16.2%, bad-tail -19.1%; post-2013 CI [-0.1%, +3.9%]
 ========================================================================
-VERDICT: 5/6 gates — does NOT clear the pre-registered six-gate bar. Failed: G2 timing beats null & static. The gates that passed establish a real, robust, modest premium; the gate that failed marks the specific claim this sample cannot prove at 95% confidence. See the interpretation section — and report the numbers as they are, because moving the bar after seeing the data is how fake edges get published.
+VERDICT: 5/6 gates, does NOT clear the pre-registered six-gate bar. Failed: G2 timing beats null & static. The gates that passed establish a real, robust, modest premium; the gate that failed marks the specific claim this sample cannot prove at 95% confidence. See the interpretation section, and report the numbers as they are, because moving the bar after seeing the data is how fake edges get published.
