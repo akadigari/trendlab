@@ -1,6 +1,6 @@
 """Data layer: Yahoo Finance daily bars (dividend-adjusted) + FRED T-bills.
 
-Adjusted closes are total-return series (dividends reinvested) — essential
+Adjusted closes are total-return series (dividends reinvested), essential
 for bond/credit ETFs where distributions are most of the return. Raw closes
 are kept for reference. Everything is cached locally; delete data/cache to
 refresh.
@@ -81,7 +81,7 @@ def fetch_tbill(series: str, retries: int = 4) -> pd.Series:
         try:
             txt = _get(url).decode()
             break
-        except Exception:  # noqa: BLE001 — FRED sometimes stalls urllib; curl fallback below
+        except Exception:  # noqa: BLE001 (FRED sometimes stalls urllib; curl fallback below)
             time.sleep(2.0 * (attempt + 1))
     if txt is None:
         import subprocess

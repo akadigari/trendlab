@@ -7,7 +7,7 @@ Honesty rules (same discipline as MechLab):
 - One-way costs (bps) are charged on turnover at every rebalance.
 - Cash (1 - invested weight) earns the daily T-bill rate.
 - A sleeve only enters the universe once it has a full signal history
-  (lookback + skip + a vol window) — no backfilling, no hindsight universe.
+  (lookback + skip + a vol window), no backfilling, no hindsight universe.
 
 Weights are held constant between rebalances (monthly reset makes intra-month
 drift a bps-level approximation; stated, not hidden).
@@ -71,7 +71,7 @@ def compute_signals(data: dict, cfg: dict, offset_days: int = 0):
 
     for m, t in enumerate(pos):
         if t - lb < 0:
-            # Not enough price history yet for a full lookback window — skip
+            # Not enough price history yet for a full lookback window. Skip
             # this sleeve for this month rather than fake a signal from
             # partial data.
             continue
@@ -90,7 +90,7 @@ def compute_signals(data: dict, cfg: dict, offset_days: int = 0):
             # reversal doesn't cancel out the momentum signal).
             mom = p_skip / p_far - 1.0
             if cfg["hurdle"] == "tbill":
-                # Compare against what T-bills paid over that SAME window —
+                # Compare against what T-bills paid over that SAME window:
                 # not just "is momentum positive" but "did this beat the
                 # risk-free rate" (absolute momentum, Antonacci). Built from
                 # log returns so the two compounding periods line up exactly.
@@ -126,7 +126,7 @@ def simulate(W_m: np.ndarray, pos: np.ndarray, data: dict, cfg: dict,
 
     # Push every signal date forward by the execution lag: the portfolio
     # can only trade on the close `lag` days after it decided to, never on
-    # the signal date itself. That's what keeps this backtest honest — no
+    # the signal date itself. That's what keeps this backtest honest: no
     # peeking at today's close and pretending you traded on it.
     exec_pos = pos + lag
     keep = exec_pos < n_days - 1
@@ -138,7 +138,7 @@ def simulate(W_m: np.ndarray, pos: np.ndarray, data: dict, cfg: dict,
     for m, x in enumerate(exec_pos):
         end = exec_pos[m + 1] if m + 1 < len(exec_pos) else n_days - 1
         # New weights start earning returns the day AFTER the trade fills
-        # (row x+1, not row x) — the fill day itself only pays the cost of
+        # (row x+1, not row x): the fill day itself only pays the cost of
         # getting there, it doesn't earn the new position's return yet.
         W_d[x + 1: end + 1] = W_m[m]
         # Cost = how much of the book had to be bought or sold to get from

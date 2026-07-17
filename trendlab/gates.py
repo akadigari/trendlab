@@ -1,7 +1,7 @@
 """The rigor gates, adapted from MechLab to a monthly portfolio strategy.
 
 One structural difference from MechLab, stated explicitly: there is NO tuning
-step here — every parameter is pre-registered from the literature (see
+step here: every parameter is pre-registered from the literature (see
 config.py). That means the full sample is legitimate for the null benchmark
 and Monte Carlo (nothing was fit to it), while gate 1 still demands the edge
 hold on the chronological holdout AND on the post-publication window.
@@ -40,7 +40,7 @@ def window(daily: pd.DataFrame, t0=None, t1=None) -> pd.DataFrame:
 def timing_null(data: dict, cfg: dict, cost_bps: float, res: dict,
                 rigor: dict, t_oos, t_pub) -> dict:
     """Destroy the ALIGNMENT of each sleeve's on/off signal with returns while
-    preserving everything else — exposure fraction, switch frequency, sizing,
+    preserving everything else: exposure fraction, switch frequency, sizing,
     costs. Each null run circularly shifts each sleeve's signal sequence by a
     random offset within that sleeve's live window. If trend timing carries
     information, the real alignment must beat the shifted ones.
@@ -146,7 +146,7 @@ def robustness(data: dict, cfg: dict, cost_bps: float, variants: dict,
 
 
 # ---------------------------------------------------------------------------
-# Gate 4: breadth — does the timing add value sleeve by sleeve?
+# Gate 4: breadth (does the timing add value sleeve by sleeve?)
 # ---------------------------------------------------------------------------
 
 def sleeve_breadth(data: dict, cfg: dict, cost_bps: float, res: dict,

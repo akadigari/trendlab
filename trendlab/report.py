@@ -19,7 +19,7 @@ def fmt(x, nd=3):
         return str(int(x))
     if isinstance(x, (float, np.floating)):
         if x != x:
-            return "—"
+            return "N/A"
         if x in (np.inf, -np.inf):
             return "inf"
         if x == int(x) and abs(x) < 1e15:
@@ -29,7 +29,7 @@ def fmt(x, nd=3):
 
 
 def pct(x, nd=1):
-    return "—" if x != x else f"{x*100:+.{nd}f}%"
+    return "N/A" if x != x else f"{x*100:+.{nd}f}%"
 
 
 def md_table(df: pd.DataFrame, nd=3) -> str:
@@ -49,7 +49,7 @@ def metrics_block(name: str, s: dict) -> str:
     if s.get("n_days", 0) < 252:
         return f"**{name}**: insufficient history.\n"
     return (
-        f"**{name}** ({s['years']}y) — CAGR **{pct(s['cagr'])}** | "
+        f"**{name}** ({s['years']}y) | CAGR **{pct(s['cagr'])}** | "
         f"excess over T-bills {pct(s['ann_excess'])}/yr | vol {pct(s['ann_vol'])} | "
         f"Sharpe **{fmt(s['sharpe'],2)}** | maxDD **{pct(s['max_dd'])}** | "
         f"Calmar {fmt(s['calmar'],2)} | +months {s['hit_rate_months']*100:.0f}% | "
@@ -76,7 +76,7 @@ def judge(results: dict, rigor: dict) -> dict:
     # sample the 12-1 parameters were mined from by the literature itself.
     gates["G2 timing beats null & static"] = (
         nb["p_pub"] <= rigor["null_alpha"] and beats_static,
-        f"vs {nb['runs']} circular-shift nulls — post-publication (gated): "
+        f"vs {nb['runs']} circular-shift nulls, post-publication (gated): "
         f"p={fmt(nb['p_pub'])} (strategy {pct(nb['strategy_pub'])}/yr vs null "
         f"{pct(nb['null_pub_mean'])}/yr); full-sample p={fmt(nb['p_full'])}, "
         f"holdout p={fmt(nb['p_oos'])}; Sharpe {fmt(strat_sh,2)} vs "
@@ -128,7 +128,7 @@ def verdict_text(gates: dict, full: dict, spy: dict) -> str:
     all_pass = all(p for p, _ in gates.values())
     if all_pass:
         return (
-            "**VERDICT: a real, modest edge — and it survives every gate.** "
+            "**VERDICT: a real, modest edge, and it survives every gate.** "
             "The pre-registered trend rules earn a positive excess return that "
             "random timing at identical exposure cannot explain, hold up "
             "out-of-sample and post-publication, and survive cost stress and "
@@ -138,15 +138,15 @@ def verdict_text(gates: dict, full: dict, spy: dict) -> str:
             f"(SPY compounded {spy.get('cagr', float('nan'))*100:.1f}%/yr over the same period); "
             "its payment comes as smaller drawdowns and crisis convexity, and "
             "its true cost is the discipline to keep running it through flat "
-            "stretches — which is exactly why the premium persists. In a "
+            "stretches, which is exactly why the premium persists. In a "
             "taxable account, expect ~1%/yr additional tax drag versus these "
             "numbers; an IRA is the right home.")
     failed = [g for g, (p, _) in gates.items() if not p]
     n_pass = sum(1 for p, _ in gates.values() if p)
-    return (f"**VERDICT: {n_pass}/{len(gates)} gates — does NOT clear the "
+    return (f"**VERDICT: {n_pass}/{len(gates)} gates, does NOT clear the "
             "pre-registered six-gate bar.** Failed: " + "; ".join(failed) + ". "
             "The gates that passed establish a real, robust, modest premium; "
             "the gate that failed marks the specific claim this sample cannot "
-            "prove at 95% confidence. See the interpretation section — and "
+            "prove at 95% confidence. See the interpretation section, and "
             "report the numbers as they are, because moving the bar after "
             "seeing the data is how fake edges get published.")

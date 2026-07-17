@@ -1,10 +1,10 @@
-"""TrendLab configuration — every parameter, PRE-REGISTERED.
+"""TrendLab configuration: every parameter, PRE-REGISTERED.
 
 The single most important honesty device in this project: nothing here was
 tuned on our data. Every parameter is fixed ex ante from the published
 literature (citation next to each one). There is no in-sample grid search:
 if the strategy works, it works with the numbers the papers published years
-ago — which also makes everything after publication out-of-sample by
+ago, which also makes everything after publication out-of-sample by
 construction. The robustness gate perturbs these values to measure
 sensitivity, never to select.
 
@@ -14,9 +14,9 @@ Here the literature did the pre-registration for us.
 """
 
 # ---------------------------------------------------------------------------
-# Universe — one ETF per major asset-class risk premium. Chosen by asset
+# Universe: one ETF per major asset-class risk premium. Chosen by asset
 # class, not by past performance (an asset class cannot delist, which is why
-# survivorship bias is mild here — stated, not hidden). Spreads are typical
+# survivorship bias is mild here, stated, not hidden). Spreads are typical
 # quoted spreads in bps; costs.one_way_bps below is applied on top per trade.
 # ---------------------------------------------------------------------------
 UNIVERSE = {
@@ -35,7 +35,7 @@ UNIVERSE = {
 RISK_FREE_FRED_SERIES = "DGS3MO"   # 3-month T-bill, daily, from FRED
 
 # ---------------------------------------------------------------------------
-# Strategy — long/flat time-series momentum
+# Strategy: long/flat time-series momentum
 # ---------------------------------------------------------------------------
 STRATEGY = {
     # Signal: sign of trailing 12-month total return, skipping the most recent
@@ -49,20 +49,20 @@ STRATEGY = {
     "hurdle": "tbill",            # "tbill" or "zero"
     "sma_months": 10,             # used when signal == "sma" (Faber 2007)
 
-    # Long/flat: no shorting, no leverage — the retail-sane implementation
+    # Long/flat: no shorting, no leverage, the retail-sane implementation
     # (Faber 2007). Cash earns the T-bill rate.
     "long_only": True,
 
     # Sizing: risk budgets proportional to inverse 60-day realized vol across
     # the whole universe (MOP 2012 scale positions by inverse vol), capped so
     # no sleeve dominates. A sleeve's budget goes to cash when its signal is
-    # off — budgets do NOT re-concentrate into the remaining sleeves, which
+    # off. Budgets do NOT re-concentrate into the remaining sleeves, which
     # keeps the exposure-matched null comparison clean.
     "vol_lookback_days": 60,
     "max_weight": 0.25,
 
     # Rebalance monthly at the close of the last trading day; ORDERS EXECUTE
-    # AT THE NEXT DAY'S CLOSE (no same-bar fills — same discipline as MechLab).
+    # AT THE NEXT DAY'S CLOSE (no same-bar fills, same discipline as MechLab).
     "rebalance": "monthly",
     "execution_lag_days": 1,
 
@@ -72,7 +72,7 @@ STRATEGY = {
 }
 
 # ---------------------------------------------------------------------------
-# Costs — applied to every reported number
+# Costs: applied to every reported number
 # ---------------------------------------------------------------------------
 COSTS = {
     "one_way_bps": 5.0,           # spread + slippage per side; generous for
@@ -99,7 +99,7 @@ RIGOR = {
     "seed": 20260709,
 }
 
-# Gate 3 perturbations — sensitivity measurement, NOT selection.
+# Gate 3 perturbations: sensitivity measurement, NOT selection.
 ROBUSTNESS_VARIANTS = {
     "lookback_months": [6, 9, 15],
     "vol_lookback_days": [30, 90],

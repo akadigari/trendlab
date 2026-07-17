@@ -85,7 +85,7 @@ def block_bootstrap_mc(daily: pd.DataFrame, rf_daily: pd.Series,
                        iterations: int, block_days: int, seed: int) -> dict:
     """Block bootstrap of DAILY net returns (blocks default to ~6 trading
     months): CIs on annualized excess return and Sharpe, and a max-drawdown
-    distribution at the same daily granularity as the headline maxDD —
+    distribution at the same daily granularity as the headline maxDD:
     monthly-close drawdowns would hide intra-month troughs like Mar-2020."""
     r = daily["ret"].dropna()
     rf = rf_daily.reindex(r.index).fillna(0.0)

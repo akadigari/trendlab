@@ -52,7 +52,7 @@ def build_benchmarks(data: dict, cfg: dict, cost_bps: float, res: dict) -> dict:
     avg_inv = out["static always-in"]["invested"].mean()
     # Scale the always-in benchmark so it holds the SAME average amount of
     # money at risk as the trend strategy. Without this, comparing the two
-    # would be unfair — the trend strategy is sometimes in cash, so of
+    # would be unfair: the trend strategy is sometimes in cash, so of
     # course a fully-invested benchmark would look different for reasons
     # that have nothing to do with whether the TIMING itself adds value.
     scale = res["exposure"] / avg_inv if avg_inv > 0 else 1.0
@@ -75,7 +75,7 @@ def cmd_backtest(_args) -> None:
     } for t in data["px"].columns]).set_index("ticker")
     print(audit.to_string())
 
-    log("Running pre-registered strategy (no tuning stage — parameters are "
+    log("Running pre-registered strategy (no tuning stage, parameters are "
         "fixed from MOP 2012 / Faber 2007 / Antonacci 2014)...")
     res = engine.run_strategy(data, cfg, cost_bps)
     daily = res["daily"]
@@ -144,12 +144,12 @@ def cmd_backtest(_args) -> None:
 def render(audit, res, results, bench_summaries, crisis, gate_results, cfg) -> str:
     lines = []
     a = lines.append
-    a("# TrendLab — pre-registered test of diversified ETF trend following\n")
+    a("# TrendLab: pre-registered test of diversified ETF trend following\n")
     a(f"_Generated {time.strftime('%Y-%m-%d %H:%M')}. All numbers NET of "
       f"{COSTS['one_way_bps']:.0f}bps one-way costs. No parameter was tuned on "
       "this data: the spec is fixed ex ante from Moskowitz-Ooi-Pedersen (JFE "
       "2012), Faber (JWM 2007), Jegadeesh-Titman (JF 1993) and Antonacci "
-      "(2014) — citations inline in config.py. Everything after 2013 is "
+      "(2014), citations inline in config.py. Everything after 2013 is "
       "out-of-sample by construction; a chronological holdout is tested on "
       "top of that._\n")
 
@@ -164,10 +164,10 @@ def render(audit, res, results, bench_summaries, crisis, gate_results, cfg) -> s
     a(report.md_table(audit))
 
     a("\n## Headline results (net of costs)\n")
-    a(report.metrics_block("Strategy — full period", results["full_summary"]))
-    a(report.metrics_block(f"Strategy — holdout OOS ({results['t_split'].date()}+)",
+    a(report.metrics_block("Strategy: full period", results["full_summary"]))
+    a(report.metrics_block(f"Strategy: holdout OOS ({results['t_split'].date()}+)",
                            results["oos_summary"]))
-    a(report.metrics_block("Strategy — post-publication (2013+)", results["pub_summary"]))
+    a(report.metrics_block("Strategy: post-publication (2013+)", results["pub_summary"]))
     a("\nBenchmarks over the same period:\n")
     for k, s in bench_summaries.items():
         a(report.metrics_block(k, s))
@@ -177,9 +177,9 @@ def render(audit, res, results, bench_summaries, crisis, gate_results, cfg) -> s
 
     a("\n## Gate scoreboard\n")
     for gate, (passed, expl) in gate_results.items():
-        a(f"- **{'PASS' if passed else 'FAIL'}** — {gate}: {expl}")
+        a(f"- **{'PASS' if passed else 'FAIL'}**: {gate}: {expl}")
 
-    a("\n## Gate 2 — timing null detail\n")
+    a("\n## Gate 2: timing null detail\n")
     nb = results["null"]
     a(f"Circular-shift null preserves each sleeve's exposure fraction, switch "
       f"frequency, sizing and costs, destroying only WHEN the sleeve is held. "
@@ -188,14 +188,14 @@ def render(audit, res, results, bench_summaries, crisis, gate_results, cfg) -> s
       f"{report.pct(nb['null_full_p95'])}); p_full={report.fmt(nb['p_full'])}, "
       f"p_oos={report.fmt(nb['p_oos'])}.\n")
 
-    a("\n## Gate 3 — robustness (sensitivity, not selection)\n")
+    a("\n## Gate 3: robustness (sensitivity, not selection)\n")
     a(report.md_table(results["robustness"]))
-    a("\n## Gate 4 — per-sleeve timing value\n")
+    a("\n## Gate 4: per-sleeve timing value\n")
     a(report.md_table(results["breadth"]))
     a("\nPer-year:\n")
     a(report.md_table(results["by_year"]))
 
-    a("\n## Interpretation — what the gates actually say\n")
+    a("\n## Interpretation: what the gates actually say\n")
     nb = results["null"]
     full = results["full_summary"]
     stat = bench_summaries["static exposure-matched"]
@@ -207,8 +207,8 @@ def render(audit, res, results, bench_summaries, crisis, gate_results, cfg) -> s
       "plus inverse-vol sizing, harvesting ordinary risk premia.\n")
     a(f"- **The trend-timing overlay is the marginal part.** Against "
       f"{nb['runs']} random-timing clones (same exposure, same sizing, same "
-      f"costs): post-publication p={report.fmt(nb['p_pub'])} — the gated, "
-      f"uncontaminated test — with full-sample p={report.fmt(nb['p_full'])} "
+      f"costs): post-publication p={report.fmt(nb['p_pub'])} (the gated, "
+      f"uncontaminated test) with full-sample p={report.fmt(nb['p_full'])} "
       f"and holdout p={report.fmt(nb['p_oos'])}. Sharpe edge over the "
       f"exposure-matched static portfolio: {report.fmt(full['sharpe'],2)} vs "
       f"{report.fmt(stat.get('sharpe', float('nan')),2)}. This is precisely "
@@ -228,7 +228,7 @@ def render(audit, res, results, bench_summaries, crisis, gate_results, cfg) -> s
     a("- **Verdict rule applied mechanically, and hardened after review**: an "
       "adversarial code review moved G2's gated statistic from the full-sample "
       "p-value to the post-publication one (the pre-2013 window is the "
-      "literature's own discovery sample) — a strictly tougher test. Gates are "
+      "literature's own discovery sample), a strictly tougher test. Gates are "
       "never relaxed after seeing data; tightening them is fair game.\n")
 
     a("\n## Verdict\n")
