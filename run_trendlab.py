@@ -50,6 +50,11 @@ def build_benchmarks(data: dict, cfg: dict, cost_bps: float, res: dict) -> dict:
     d = static_full["daily"]
     out["static always-in"] = d.loc[d.index > start]
     avg_inv = out["static always-in"]["invested"].mean()
+    # Scale the always-in benchmark so it holds the SAME average amount of
+    # money at risk as the trend strategy. Without this, comparing the two
+    # would be unfair — the trend strategy is sometimes in cash, so of
+    # course a fully-invested benchmark would look different for reasons
+    # that have nothing to do with whether the TIMING itself adds value.
     scale = res["exposure"] / avg_inv if avg_inv > 0 else 1.0
     d = engine.static_benchmark(data, cfg, cost_bps, scale=scale)["daily"]
     out["static exposure-matched"] = d.loc[d.index > start]

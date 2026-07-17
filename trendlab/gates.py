@@ -126,11 +126,17 @@ def robustness(data: dict, cfg: dict, cost_bps: float, variants: dict,
         })
 
     eval_run("PRE-REGISTERED (base)", cfg)
+    # Change ONE knob at a time and re-run the whole strategy. If the result
+    # only looks good at the exact pre-registered numbers and falls apart
+    # the moment any single one moves, that's a sign it was luck, not a
+    # real, robust premium.
     for param, values in variants.items():
         for v in values:
             if param == "cost_multiplier":
                 eval_run(f"costs x{v}", cfg, mult=float(v))
             elif param == "rebalance_offset_days":
+                # Shifting WHICH calendar day counts as "month-end" tests
+                # whether the edge depends on lucky rebalance timing.
                 eval_run(f"rebalance +{v}d", cfg, offset=int(v))
             else:
                 vcfg = copy.deepcopy(cfg)

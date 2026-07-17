@@ -71,19 +71,35 @@ def compute_signals(data: dict, cfg: dict, offset_days: int = 0):
 
     for m, t in enumerate(pos):
         if t - lb < 0:
+            # Not enough price history yet for a full lookback window — skip
+            # this sleeve for this month rather than fake a signal from
+            # partial data.
             continue
         p_now, p_skip, p_far = p[t], p[t - skip], p[t - lb]
+        # "valid" means: this sleeve actually has real prices at every point
+        # the signal needs (not still-listed-but-missing data, not a
+        # zero/undefined vol window). If any piece is missing, the sleeve
+        # sits out that month instead of getting a signal built on holes.
         valid = ~np.isnan(p_far) & ~np.isnan(p_skip) & ~np.isnan(vol[t]) & (vol[t] > 0)
         if cfg["signal"] == "sma":
             valid &= ~np.isnan(sma[t]) & ~np.isnan(p_now)
             sig = p_now > sma[t]
         else:
+            # Trailing return from lb months ago to skip months ago (the
+            # "12-1" window: skip the most recent month so short-term
+            # reversal doesn't cancel out the momentum signal).
             mom = p_skip / p_far - 1.0
             if cfg["hurdle"] == "tbill":
+                # Compare against what T-bills paid over that SAME window —
+                # not just "is momentum positive" but "did this beat the
+                # risk-free rate" (absolute momentum, Antonacci). Built from
+                # log returns so the two compounding periods line up exactly.
                 hurdle = np.exp(cum_log_rf[t - skip + 1] - cum_log_rf[t - lb + 1]) - 1.0
             else:
                 hurdle = 0.0
             sig = mom > hurdle
+        # Risk budget = inverse volatility: calmer sleeves get more weight,
+        # capped so one asset can never dominate the book.
         inv_vol = np.where(valid, 1.0 / vol[t], 0.0)
         if inv_vol.sum() == 0:
             continue
@@ -108,6 +124,10 @@ def simulate(W_m: np.ndarray, pos: np.ndarray, data: dict, cfg: dict,
     R = np.nan_to_num(rets.to_numpy(), nan=0.0)
     rfv = data["rf_daily"].to_numpy()
 
+    # Push every signal date forward by the execution lag: the portfolio
+    # can only trade on the close `lag` days after it decided to, never on
+    # the signal date itself. That's what keeps this backtest honest — no
+    # peeking at today's close and pretending you traded on it.
     exec_pos = pos + lag
     keep = exec_pos < n_days - 1
     W_m, exec_pos = W_m[keep], exec_pos[keep]
@@ -117,11 +137,18 @@ def simulate(W_m: np.ndarray, pos: np.ndarray, data: dict, cfg: dict,
     prev_w = np.zeros(W_m.shape[1])
     for m, x in enumerate(exec_pos):
         end = exec_pos[m + 1] if m + 1 < len(exec_pos) else n_days - 1
+        # New weights start earning returns the day AFTER the trade fills
+        # (row x+1, not row x) — the fill day itself only pays the cost of
+        # getting there, it doesn't earn the new position's return yet.
         W_d[x + 1: end + 1] = W_m[m]
+        # Cost = how much of the book had to be bought or sold to get from
+        # the old weights to the new ones, times the per-side cost rate.
         cost[x] += np.abs(W_m[m] - prev_w).sum() * cost_bps / 1e4
         prev_w = W_m[m]
 
     invested = W_d.sum(axis=1)
+    # Whatever isn't invested sits in cash and earns the T-bill rate; costs
+    # come straight off the top of that day's return.
     r_p = (W_d * R).sum(axis=1) + (1.0 - invested) * rfv - cost
     return pd.DataFrame({"ret": r_p, "cost": cost, "invested": invested},
                         index=px.index)

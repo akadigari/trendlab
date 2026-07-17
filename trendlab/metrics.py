@@ -19,12 +19,17 @@ def summarize(daily: pd.DataFrame, rf_daily: pd.Series) -> dict:
 
     eq = (1.0 + r).cumprod()
     years = len(r) / TDY
-    cagr = float(eq.iloc[-1] ** (1 / years) - 1)
+    cagr = float(eq.iloc[-1] ** (1 / years) - 1)          # raw annualized growth rate
+    # Excess return uses T-bills as the baseline, not zero, so a strategy
+    # that's just sitting in cash doesn't look like it's "earning" anything.
     ann_excess = float((1 + excess).prod() ** (1 / years) - 1)
-    vol = float(r.std() * np.sqrt(TDY))
+    vol = float(r.std() * np.sqrt(TDY))                    # daily std, annualized
+    # Sharpe = excess return per unit of volatility. Using T-bill excess in
+    # the numerator (not raw return) keeps this comparable to a risk-free
+    # baseline instead of rewarding a strategy for merely holding cash.
     sharpe = float(excess.mean() / r.std() * np.sqrt(TDY)) if r.std() > 0 else np.nan
     peak = eq.cummax()
-    dd = (eq / peak - 1.0)
+    dd = (eq / peak - 1.0)          # drawdown: how far below the running high-water mark
     monthly = (1 + r).resample("ME").prod() - 1
 
     return {
