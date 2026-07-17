@@ -12,12 +12,18 @@ scored by skeptical judges — see [docs/why-trend.md](docs/why-trend.md). Winne
 best-documented anomaly in empirical finance (Moskowitz-Ooi-Pedersen 2012; Hurst et
 al. 2017: positive in every decade since 1880; live SG Trend Index since 2000).
 
-## The strategy (pre-registered, zero tuning)
+## What it does
 
-Every parameter is fixed **ex ante** from the published literature — citations sit next
-to each value in [config.py](config.py). There is no tuning stage: if the strategy
-works, it works with numbers published years ago, and everything after 2013 is
-out-of-sample by construction.
+TrendLab backtests a long/flat trend-following strategy across 10 asset-class ETFs,
+then puts it through six rigor gates designed to catch a fake edge — the same bar
+MechLab used to kill the mech model. Every parameter is fixed **ex ante** from
+published papers, so there is no tuning stage: if the strategy works, it works with
+numbers someone else published years ago, and everything after 2013 is out-of-sample
+by construction.
+
+## How it works
+
+**The strategy (pre-registered, zero tuning):**
 
 - **Universe:** 10 asset-class ETFs — SPY, EFA, EEM (equities), IEF, TLT (Treasuries),
   LQD, HYG (credit), GLD (gold), DBC (commodities), VNQ (REITs).
@@ -29,7 +35,10 @@ out-of-sample by construction.
 - **Execution:** signals at month-end close, orders at the **next day's** close, 5bps
   one-way costs on all turnover. Cash earns the T-bill rate.
 
-## The rigor gates (same bar MechLab had to clear)
+Every parameter above has a citation sitting next to it in [config.py](config.py) —
+one file, nothing hidden, nothing chosen after seeing the results.
+
+**The six rigor gates (same bar MechLab had to clear):**
 
 1. **Out-of-sample** — chronological holdout (last 35%) *plus* the post-publication
    window (2013+), which no parameter could have been fit to.
@@ -48,7 +57,49 @@ out-of-sample by construction.
    drawdown distribution has the same granularity as the headline maxDD: CIs on excess
    return, Sharpe, drawdown.
 
-## Results: 5 of 6 gates pass — a real premium, but the magic isn't the timing
+A strategy only "passes" if it clears every gate — same rule, stated before the code
+ran, that MechLab used to say no.
+
+## Quick start
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python run_trendlab.py backtest    # downloads free data on first run
+.venv/bin/python tests/test_trendlab.py      # unit tests (or: pytest tests/)
+```
+
+The first `backtest` run downloads free daily data (Yahoo Finance adjusted closes +
+FRED T-bill rates) and caches it under `data/cache/`. Delete that folder to force a
+fresh download.
+
+## Files
+
+```
+config.py                  every parameter, with its citation, pre-registered
+run_trendlab.py             CLI entry point — runs the pipeline, writes reports/report.md
+trendlab/data.py            downloads + caches Yahoo prices and FRED T-bill rates
+trendlab/engine.py          the signal, sizing, and daily P&L simulation
+trendlab/gates.py           the six rigor gates (null, robustness, breadth, ...)
+trendlab/metrics.py         Sharpe, drawdown, Monte Carlo, and other stats
+trendlab/report.py          turns results into the markdown report + verdict text
+tests/test_trendlab.py      unit tests on synthetic data (signals, costs, no lookahead)
+docs/why-trend.md           the record of how trend following was picked over 3 rivals
+reports/                    generated output: report.md and the CSVs behind it
+```
+
+## Requirements
+
+- Python 3.14 (this is what the project was built and tested on).
+- `numpy`, `pandas` (pinned away from 3.0.4 — that wheel crashes on `Timedelta`
+  construction under CPython 3.14), `certifi`, `pytest`. See
+  [requirements.txt](requirements.txt).
+- No API keys needed. Data comes from Yahoo Finance's public chart endpoint and FRED's
+  public CSV endpoint — both free, no signup.
+
+## Verdict: 5 of 6 gates pass — a real premium, but the magic isn't the timing
+
+**This negative-leaning verdict is the whole point of this project. It is not
+softened or buried here — read it before you read anything else.**
 
 22.9 years (2003–2026), 10 sleeves, all numbers net of costs:
 
@@ -71,20 +122,11 @@ out-of-sample by construction.
 Full scoreboard, benchmarks, crisis windows, per-sleeve breadth, robustness grid, and
 verdict: [reports/report.md](reports/report.md).
 
-## Run it
-
-```bash
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python run_trendlab.py backtest    # downloads free data on first run
-.venv/bin/python tests/test_trendlab.py      # unit tests (or: pytest tests/)
-```
-
-## Honest expectations (written before the results)
-
-This is a **modest, real risk premium** — think Sharpe ~0.4–0.7 net, not a money
-printer. It will lag buy-and-hold equities for years at a stretch (2010–2019 was a
-famous desert), pays off in long bear markets (2008, 2022), gets whipsawed in V-shaped
-crashes (2020), and its true cost is the discipline to keep running it — which is
-precisely why the premium has survived two centuries and publication. In taxable
-accounts expect ~1%/yr extra tax drag; an IRA is the right home. If the backtest had
-shown Sharpe > 0.9, the pre-registered conclusion was "find the bug."
+**Honest expectations (written before the results):** this is a **modest, real risk
+premium** — think Sharpe ~0.4–0.7 net, not a money printer. It will lag buy-and-hold
+equities for years at a stretch (2010–2019 was a famous desert), pays off in long bear
+markets (2008, 2022), gets whipsawed in V-shaped crashes (2020), and its true cost is
+the discipline to keep running it — which is precisely why the premium has survived
+two centuries and publication. In taxable accounts expect ~1%/yr extra tax drag; an
+IRA is the right home. If the backtest had shown Sharpe > 0.9, the pre-registered
+conclusion was "find the bug."
