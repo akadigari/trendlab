@@ -1,0 +1,4 @@
+numpy>=2.0
+pandas>=2.2,!=3.0.4   # 3.0.4 wheel crashes on Timedelta construction under CPython 3.14
+certifi
+pytest
