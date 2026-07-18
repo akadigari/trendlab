@@ -49,7 +49,7 @@ so the strategy choice itself is auditable, not vibes.
 - **Crypto funding carry:** real, contractually observable edge, but a ~10-year
   sample, and the dominant risk (exchange failure, e.g. FTX) is invisible in the
   downloadable P&L, so a backtest structurally overstates it. Fine as a side
-  paper-sim (see `funding_arb/`), wrong as the flagship rigor project.
+  simulation (see `funding_arb/`), wrong as the flagship rigor project.
 
 ## Design constraints the panel imposed
 
